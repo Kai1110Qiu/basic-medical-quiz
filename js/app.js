@@ -228,6 +228,7 @@ function renderAll() {
 
 function renderModeBar() {
   const bankTabs = document.getElementById("bankTabs");
+  if (!bankTabs) return;   // 兼容浏览器缓存了旧版页面的情况，避免整页渲染中断
   const btnSubmitAll = document.getElementById("btnSubmitAll");
   const subjectFilter = document.getElementById("subjectFilter");
   // 学科筛选器仅在单一题库模式显示
