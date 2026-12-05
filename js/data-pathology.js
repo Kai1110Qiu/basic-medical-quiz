@@ -5,7 +5,7 @@ const BANKS_PATHOLOGY = [
   {
     "id": "patho_all",
     "subject": "病理学",
-    "name": "病理学全部题库（35题）",
+    "name": "综合题库",
     "questions": [
       {
         "type": "single",

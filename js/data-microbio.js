@@ -5,7 +5,7 @@ const BANKS_MICROBIO = [
   {
     "id": "microbio_all",
     "subject": "病原微生物",
-    "name": "病原微生物全部题库（40题）",
+    "name": "综合题库",
     "questions": [
       {
         "type": "single",

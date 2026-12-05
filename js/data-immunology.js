@@ -5,7 +5,7 @@ const BANKS_IMMUNOLOGY = [
   {
     "id": "immuno_all",
     "subject": "免疫学",
-    "name": "免疫学全部题库（47题）",
+    "name": "综合题库",
     "questions": [
       {
         "type": "single",
