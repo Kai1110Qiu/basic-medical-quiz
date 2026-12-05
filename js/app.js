@@ -330,8 +330,11 @@ function renderQuestion() {
   const isMulti = q.type === "multi";
   const recKey = getRecordKey(item.bankIdx, item.qIdx);
   const rec = state.records[recKey];
-  const isAnswered = rec && rec.answered;
   const selectedAnswer = state.currentAnswers[item.globalIdx];
+  // 错题练习：不沿用历史作答记录，必须重新做一遍才判分
+  const isAnswered = (state.mode === "wrong")
+    ? (selectedAnswer !== undefined)
+    : (rec && rec.answered);
   const correctSet = isMulti ? (q.answer || []) : [q.answer];
   const selectedSet = isMulti
     ? (Array.isArray(selectedAnswer) ? selectedAnswer : [])
