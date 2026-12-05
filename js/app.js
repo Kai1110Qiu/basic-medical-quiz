@@ -1,11 +1,51 @@
 // ═══════════════════════════════════════════
 // 基础医学概论刷题 — 主逻辑
-// 三门学科（解剖/生理/组织）题库合并 + 学科筛选 + 5选项 + 知识点页
+// 多学科题库合并 + 学科筛选 + 单选/判断/多选
 // ═══════════════════════════════════════════
 
-// 合并三门学科题库（解剖[0-4]→生理[5-13]→组织[14-17]，顺序固定保护旧记录）
-const QUIZ_BANKS = [].concat(BANKS_ANATOMY, BANKS_PHYSIOLOGY, BANKS_HISTOLOGY, BANKS_MICROBIO, BANKS_PATHOLOGY, BANKS_IMMUNOLOGY, BANKS_PATHOLOGY_CH, BANKS_PATHOPHYS);
-const SUBJECTS = ["解剖学", "生理学", "组织学", "病原微生物", "病理学", "免疫学", "病理生理学"];
+// 合并题库（顺序固定，改动需同步 BANK_ORDER_VERSION）
+const QUIZ_BANKS = [].concat(BANKS_MICROBIO, BANKS_PATHOLOGY, BANKS_IMMUNOLOGY, BANKS_PATHOLOGY_CH, BANKS_PATHOPHYS);
+const SUBJECTS = ["病原微生物", "病理学", "免疫学", "病理生理学"];
+
+// 旧版题库顺序（仅在删除解剖/生理/组织题库前使用），用于把按序号存储的答题记录迁移到新顺序
+const LEGACY_BANK_IDS = ["motion","visceral","vascular","cns","pns","ch1","ch2","ch3","ch4","ch5","ch6","ch8","ch10","ch11","hist_g1","hist_g2","hist_g3","hist_g4","microbio_all","patho_all","immuno_all","patho_circ","patho_inflam","pp_shock","pp_water","pp_heart","pp_lung","pp_liver","pp_kidney"];
+const BANK_ORDER_VERSION = 3;
+
+// 按题库 id 重映射 {bankIdx_qIdx: value} 形式的记录
+function remapRecordKeys(obj) {
+  const newIds = QUIZ_BANKS.map(function(b) { return b.id; });
+  const out = {};
+  Object.keys(obj || {}).forEach(function(k) {
+    const parts = String(k).split("_");
+    const bi = parseInt(parts[0]);
+    if (isNaN(bi) || parts.length < 2) return;
+    const oldId = LEGACY_BANK_IDS[bi];
+    const ni = newIds.indexOf(oldId);
+    if (ni >= 0) out[ni + "_" + parts.slice(1).join("_")] = obj[k];
+  });
+  return out;
+}
+
+function remapStateByBankId(saved) {
+  const newIds = QUIZ_BANKS.map(function(b) { return b.id; });
+  saved.records = remapRecordKeys(saved.records);
+  saved.wrongBook = remapRecordKeys(saved.wrongBook);
+  const pos = {};
+  Object.keys(saved.positions || {}).forEach(function(k) {
+    if (k.indexOf("single_") === 0) {
+      const bi = parseInt(k.slice(7));
+      const ni = isNaN(bi) ? -1 : newIds.indexOf(LEGACY_BANK_IDS[bi]);
+      if (ni >= 0) pos["single_" + ni] = saved.positions[k];
+    } else {
+      pos[k] = saved.positions[k];
+    }
+  });
+  saved.positions = pos;
+  const bi = parseInt(saved.bankIndex);
+  const nbi = isNaN(bi) ? 0 : newIds.indexOf(LEGACY_BANK_IDS[bi]);
+  saved.bankIndex = nbi >= 0 ? nbi : 0;
+  saved.allOrder = null;
+}
 
 // 全局状态
 // ═══════════════════════════════════════════
@@ -13,8 +53,9 @@ const LS_KEY = "anatomy_quiz_state_v2";
 let state = {
   view: "quiz",
   mode: "single",
-  subject: "解剖学",
+  subject: "病原微生物",
   bankIndex: 0,
+  bankOrderVersion: BANK_ORDER_VERSION,
   scoring: "instant",
   positions: {},
   allOrder: null,
@@ -36,7 +77,8 @@ function saveState() {
     positions: state.positions,
     allOrder: state.allOrder,
     records: state.records,
-    wrongBook: state.wrongBook
+    wrongBook: state.wrongBook,
+    bankOrderVersion: state.bankOrderVersion
   };
   try { localStorage.setItem(LS_KEY, JSON.stringify(toSave)); } catch(e) {
     console.warn("saveState failed:", e);
@@ -49,10 +91,16 @@ function loadState() {
     const raw = localStorage.getItem(LS_KEY);
     if (raw) {
       const saved = JSON.parse(raw);
+      // 题库顺序变更过（删除旧学科题库），按题库 id 迁移已存记录
+      if (saved.bankOrderVersion !== BANK_ORDER_VERSION) {
+        remapStateByBankId(saved);
+        saved.bankOrderVersion = BANK_ORDER_VERSION;
+      }
+      state.bankOrderVersion = BANK_ORDER_VERSION;
       // 校验枚举值,防止篡改导致异常
-      state.view = (saved.view === "knowledge") ? "knowledge" : "quiz";
+      state.view = "quiz";
       state.mode = (["single","all","wrong"].indexOf(saved.mode) >= 0) ? saved.mode : "single";
-      state.subject = (SUBJECTS.indexOf(saved.subject) >= 0) ? saved.subject : "解剖学";
+      state.subject = (SUBJECTS.indexOf(saved.subject) >= 0) ? saved.subject : SUBJECTS[0];
       state.scoring = (saved.scoring === "batch") ? "batch" : "instant";
       // 校验 bankIndex 范围
       const bi = parseInt(saved.bankIndex);
@@ -504,7 +552,6 @@ function jumpToWrong(key) {
 // 模式切换
 // ═══════════════════════════════════════════
 function switchMode(mode) {
-  if (state.view !== "quiz") switchView("quiz");
   if (state.mode === mode) return;
   state.mode = mode;
   state.currentBatchSubmitted = false;
@@ -687,94 +734,13 @@ function updateNavButtons() {
 // 视图切换（刷题 / 知识点）
 // ═══════════════════════════════════════════
 function switchView(view) {
-  state.view = view;
+  state.view = "quiz";
   saveState();
-  const quizView = document.getElementById("quizView");
-  const knowledgeView = document.getElementById("knowledgeView");
-  const navButtons = document.getElementById("navButtons");
-  if (view === "knowledge") {
-    quizView.style.display = "none";
-    knowledgeView.style.display = "block";
-    navButtons.style.display = "none";
-    document.getElementById("navSingle").className = "";
-    document.getElementById("navAll").className = "";
-    document.getElementById("navWrong").className = "";
-    document.getElementById("navKnowledge").className = "active";
-    renderKnowledge();
-  } else {
-    quizView.style.display = "flex";
-    knowledgeView.style.display = "none";
-    navButtons.style.display = "flex";
-    document.getElementById("navKnowledge").className = "";
-    document.getElementById("navSingle").className = state.mode === "single" ? "active" : "";
-    document.getElementById("navAll").className = state.mode === "all" ? "active" : "";
-    document.getElementById("navWrong").className = state.mode === "wrong" ? "active" : "";
-  }
-}
-
-// ═══════════════════════════════════════════
-// 知识点页面
-// ═══════════════════════════════════════════
-let kpState = { subject: "解剖学", chapter: null };
-
-function setKnowledgeSubject(subj) {
-  kpState.subject = subj;
-  kpState.chapter = null;
-  document.querySelectorAll(".kp-subj-btn").forEach(function(btn) {
-    btn.className = btn.className.replace(" active", "") + (btn.textContent === subj ? " active" : "");
-  });
-  document.getElementById("kpSubjectTitle").textContent = subj;
-  renderChapterList();
-  document.getElementById("kpContent").innerHTML = '<div class="empty-state"><div class="empty-icon">📖</div><p>请选择左侧章节查看知识点</p></div>';
-}
-
-function renderChapterList() {
-  const data = KNOWLEDGE_POINTS[kpState.subject];
-  if (!data) { document.getElementById("kpChapterList").innerHTML = ""; return; }
-  const chapters = Object.keys(data);
-  document.getElementById("kpChapterList").innerHTML = chapters.map(function(ch) {
-    const safeCh = escapeHtml(ch);
-    return '<div class="kp-chapter-item' + (ch === kpState.chapter ? " active" : "") + '" onclick="selectChapter(\'' + safeCh + '\')">' + safeCh + '</div>';
-  }).join("");
-}
-
-function selectChapter(ch) {
-  kpState.chapter = ch;
-  renderChapterList();
-  renderKnowledgeContent();
-}
-
-function renderKnowledgeContent() {
-  const data = KNOWLEDGE_POINTS[kpState.subject];
-  if (!data || !kpState.chapter) return;
-  const sections = data[kpState.chapter];  // array of {title, items}
-  const content = document.getElementById("kpContent");
-  let html = '<div class="kp-ch-title">' + escapeHtml(kpState.subject) + ' · ' + escapeHtml(kpState.chapter) + '</div>';
-  sections.forEach(function(sec) {
-    // section title (if not empty)
-    if (sec.title) {
-      html += '<div class="kp-section-title">' + escapeHtml(sec.title) + '</div>';
-    }
-    // section items
-    sec.items.forEach(function(p) {
-      if (typeof p === "string") {
-        html += '<div class="kp-para">' + escapeHtml(p) + '</div>';
-      } else if (p.key) {
-        html += '<div class="kp-para key">⭐ ' + escapeHtml(p.key) + '</div>';
-      } else if (p.warn) {
-        html += '<div class="kp-para warn">⚠️ ' + escapeHtml(p.warn) + '</div>';
-      } else if (p.section) {
-        html += '<div class="kp-section-title">' + escapeHtml(p.section) + '</div>';
-      }
-    });
-  });
-  html += '<div class="kp-para" style="color:var(--text-muted);font-size:13px;margin-top:24px;border-top:1px solid var(--border-lt);padding-top:12px;">⚠️ 知识点来源于课程资料整理，如有疑问请核对教材。</div>';
-  content.innerHTML = html;
-}
-
-function renderKnowledge() {
-  setKnowledgeSubject(kpState.subject);
-  if (kpState.chapter) { renderChapterList(); renderKnowledgeContent(); }
+  document.getElementById("quizView").style.display = "flex";
+  document.getElementById("navButtons").style.display = "flex";
+  document.getElementById("navSingle").className = state.mode === "single" ? "active" : "";
+  document.getElementById("navAll").className = state.mode === "all" ? "active" : "";
+  document.getElementById("navWrong").className = state.mode === "wrong" ? "active" : "";
 }
 
 function escapeHtml(s) {
@@ -787,20 +753,16 @@ function escapeHtml(s) {
 function init() {
   loadState();
   buildQuestionList();
-  // 校验当前学科下是否有题库，若无则切到解剖学
-  if (!QUIZ_BANKS.some(function(b){return b.subject === state.subject;})) state.subject = "解剖学";
+  // 校验当前学科下是否有题库，若无则切到第一个学科
+  if (!QUIZ_BANKS.some(function(b){return b.subject === state.subject;})) state.subject = SUBJECTS[0];
   const pos = getCurrentPosition();
   if (pos >= state.currentQuestionList.length && state.currentQuestionList.length > 0) {
     setCurrentPosition(0);
   }
-  if (state.view === "knowledge") {
-    switchView("knowledge");
-  } else {
-    document.getElementById("navSingle").className = state.mode === "single" ? "active" : "";
-    document.getElementById("navAll").className = state.mode === "all" ? "active" : "";
-    document.getElementById("navWrong").className = state.mode === "wrong" ? "active" : "";
-    renderAll();
-  }
+  document.getElementById("navSingle").className = state.mode === "single" ? "active" : "";
+  document.getElementById("navAll").className = state.mode === "all" ? "active" : "";
+  document.getElementById("navWrong").className = state.mode === "wrong" ? "active" : "";
+  renderAll();
 }
 
 init();
