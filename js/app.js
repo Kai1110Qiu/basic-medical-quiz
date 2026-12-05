@@ -4,8 +4,8 @@
 // ═══════════════════════════════════════════
 
 // 合并三门学科题库（解剖[0-4]→生理[5-13]→组织[14-17]，顺序固定保护旧记录）
-const QUIZ_BANKS = [].concat(BANKS_ANATOMY, BANKS_PHYSIOLOGY, BANKS_HISTOLOGY);
-const SUBJECTS = ["解剖学", "生理学", "组织学"];
+const QUIZ_BANKS = [].concat(BANKS_ANATOMY, BANKS_PHYSIOLOGY, BANKS_HISTOLOGY, BANKS_MICROBIO, BANKS_PATHOLOGY, BANKS_IMMUNOLOGY);
+const SUBJECTS = ["解剖学", "生理学", "组织学", "病原微生物", "病理学", "免疫学"];
 
 // 全局状态
 // ═══════════════════════════════════════════
@@ -285,8 +285,8 @@ function renderQuestion() {
   if (showCorrect) {
     html += '<div class="explanation show">' +
       '<div class="exp-label">✅ 正确答案：' + getOptionLabel(q.answer, isTF) + (isTF ? '' : '. ' + escapeHtml(q.options[q.answer])) + '</div>' +
-      '<div style="margin-top:6px;line-height:1.8;">' + escapeHtml(q.exp) + '</div>' +
-      '<div class="exp-ai">⚠️ 以上解析为AI生成，仅供参考学习，如有疑问请核对教材。</div></div>';
+      (q.exp ? '<div style="margin-top:6px;line-height:1.8;">' + escapeHtml(q.exp) + '</div>' +
+      '<div class="exp-ai">⚠️ 以上解析为AI生成，仅供参考学习，如有疑问请核对教材。</div>' : '') + '</div>';
   }
 
   area.innerHTML = html;
