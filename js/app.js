@@ -4,8 +4,8 @@
 // ═══════════════════════════════════════════
 
 // 合并三门学科题库（解剖[0-4]→生理[5-13]→组织[14-17]，顺序固定保护旧记录）
-const QUIZ_BANKS = [].concat(BANKS_ANATOMY, BANKS_PHYSIOLOGY, BANKS_HISTOLOGY, BANKS_MICROBIO, BANKS_PATHOLOGY, BANKS_IMMUNOLOGY);
-const SUBJECTS = ["解剖学", "生理学", "组织学", "病原微生物", "病理学", "免疫学"];
+const QUIZ_BANKS = [].concat(BANKS_ANATOMY, BANKS_PHYSIOLOGY, BANKS_HISTOLOGY, BANKS_MICROBIO, BANKS_PATHOLOGY, BANKS_IMMUNOLOGY, BANKS_PATHOLOGY_CH, BANKS_PATHOPHYS);
+const SUBJECTS = ["解剖学", "生理学", "组织学", "病原微生物", "病理学", "免疫学", "病理生理学"];
 
 // 全局状态
 // ═══════════════════════════════════════════
@@ -254,26 +254,32 @@ function renderQuestion() {
   const item = state.currentQuestionList[pos];
   const q = getQuestion(item.bankIdx, item.qIdx);
   const isTF = q.type === "tf";
+  const isMulti = q.type === "multi";
   const recKey = getRecordKey(item.bankIdx, item.qIdx);
   const rec = state.records[recKey];
   const isAnswered = rec && rec.answered;
   const selectedAnswer = state.currentAnswers[item.globalIdx];
+  const correctSet = isMulti ? (q.answer || []) : [q.answer];
+  const selectedSet = isMulti
+    ? (Array.isArray(selectedAnswer) ? selectedAnswer : [])
+    : (selectedAnswer === undefined ? [] : [selectedAnswer]);
   const bankName = QUIZ_BANKS[item.bankIdx].name;
   const showCorrect = (state.scoring === "instant" && isAnswered) || (state.scoring === "batch" && state.currentBatchSubmitted);
+  const typeText = isTF ? "判断题" : (isMulti ? "多选题" : "单选题");
 
   let html = '<div class="q-header">' +
     '<span class="q-num">第 ' + (pos + 1) + '/' + state.currentQuestionList.length + ' 题 · ' + QUIZ_BANKS[item.bankIdx].subject + ' · ' + bankName + '</span>' +
-    '<span class="q-type-tag' + (isTF ? ' tf' : '') + '">' + (isTF ? '判断题' : '单选题') + '</span></div>';
+    '<span class="q-type-tag' + (isTF ? ' tf' : '') + '">' + typeText + '</span></div>';
   html += '<div class="q-stem">' + escapeHtml(q.stem) + '</div>';
   html += '<div class="options">';
 
   for (let i = 0; i < q.options.length; i++) {
     let cls = "opt";
     if (showCorrect) {
-      if (i === q.answer) cls += " correct-reveal";
-      if (i === selectedAnswer && i !== q.answer) cls += " wrong";
-    } else {
-      if (i === selectedAnswer) cls += " selected";
+      if (correctSet.indexOf(i) >= 0) cls += " correct-reveal";
+      if (selectedSet.indexOf(i) >= 0 && correctSet.indexOf(i) < 0) cls += " wrong";
+    } else if (selectedSet.indexOf(i) >= 0) {
+      cls += " selected";
     }
     const clickable = (!showCorrect && state.scoring === "instant") || (state.scoring === "batch" && !state.currentBatchSubmitted);
     html += '<div class="' + cls + '"' + (clickable ? ' onclick="selectOption(' + item.globalIdx + ',' + i + ')"' : '') + '>' +
@@ -282,9 +288,18 @@ function renderQuestion() {
   }
   html += '</div>';
 
+  // 多选题：即时判分模式下需手动提交（可多选，无法点一下就判分）
+  if (isMulti && !showCorrect && state.scoring === "instant") {
+    html += '<div class="multi-submit"><button class="btn-primary" onclick="submitOne(' + item.globalIdx + ')">提交答案</button>' +
+      '<span class="multi-hint">多选题，选好后点提交</span></div>';
+  }
+
   if (showCorrect) {
+    const ansLabel = correctSet.map(function (i) {
+      return isTF ? getOptionLabel(i, isTF) : getOptionLabel(i, isTF) + '. ' + escapeHtml(q.options[i]);
+    }).join('　');
     html += '<div class="explanation show">' +
-      '<div class="exp-label">✅ 正确答案：' + getOptionLabel(q.answer, isTF) + (isTF ? '' : '. ' + escapeHtml(q.options[q.answer])) + '</div>' +
+      '<div class="exp-label">✅ 正确答案：' + ansLabel + '</div>' +
       (q.exp ? '<div style="margin-top:6px;line-height:1.8;">' + escapeHtml(q.exp) + '</div>' +
       '<div class="exp-ai">⚠️ 以上解析为AI生成，仅供参考学习，如有疑问请核对教材。</div>' : '') + '</div>';
   }
@@ -298,32 +313,80 @@ function renderQuestion() {
   }
 }
 
+function isCorrectAnswer(q, sel) {
+  if (q.type === "multi") {
+    const a = (q.answer || []).slice().sort().join(",");
+    const b = (sel || []).slice().sort().join(",");
+    return a !== "" && a === b;
+  }
+  return sel === q.answer;
+}
+
+function recordAnswer(recKey, isCorrect) {
+  state.records[recKey] = {
+    answered: true,
+    correct: isCorrect,
+    count: (state.records[recKey] ? state.records[recKey].count || 0 : 0) + 1
+  };
+  if (!isCorrect) {
+    const wb = state.wrongBook[recKey];
+    state.wrongBook[recKey] = {
+      errorCount: (wb ? wb.errorCount || 0 : 0) + 1,
+      mastered: false,
+      lastError: Date.now()
+    };
+  } else if (state.wrongBook[recKey]) {
+    state.wrongBook[recKey].mastered = true;
+  }
+}
+
+// 多选题提交（即时判分）
+function submitOne(globalIdx) {
+  const item = state.currentQuestionList[globalIdx];
+  if (!item) return;
+  const q = getQuestion(item.bankIdx, item.qIdx);
+  const sel = state.currentAnswers[globalIdx];
+  if (q.type === "multi" && (!Array.isArray(sel) || sel.length === 0)) {
+    showToast("请先选择选项");
+    return;
+  }
+  const recKey = getRecordKey(item.bankIdx, item.qIdx);
+  const rec = state.records[recKey];
+  if (rec && rec.answered) return;
+  recordAnswer(recKey, isCorrectAnswer(q, sel));
+  saveState();
+  renderQuestion();
+  renderSidebar();
+}
+
 function selectOption(globalIdx, optIdx) {
+  const item0 = state.currentQuestionList[globalIdx];
+  if (!item0) return;
+  const q0 = getQuestion(item0.bankIdx, item0.qIdx);
+
+  if (q0.type === "multi") {
+    if (state.scoring === "instant") {
+      const rec0 = state.records[getRecordKey(item0.bankIdx, item0.qIdx)];
+      if (rec0 && rec0.answered) return;
+    } else if (state.currentBatchSubmitted) {
+      return;
+    }
+    let arr = state.currentAnswers[globalIdx];
+    arr = Array.isArray(arr) ? arr.slice() : [];
+    const k = arr.indexOf(optIdx);
+    if (k >= 0) arr.splice(k, 1); else arr.push(optIdx);
+    arr.sort(function (a, b) { return a - b; });
+    state.currentAnswers[globalIdx] = arr;
+    renderQuestion();
+    return;
+  }
+
   if (state.scoring === "instant") {
     state.currentAnswers[globalIdx] = optIdx;
     const item = state.currentQuestionList[globalIdx];
     const q = getQuestion(item.bankIdx, item.qIdx);
-    const isCorrect = optIdx === q.answer;
     const recKey = getRecordKey(item.bankIdx, item.qIdx);
-
-    state.records[recKey] = {
-      answered: true,
-      correct: isCorrect,
-      count: (state.records[recKey] ? state.records[recKey].count || 0 : 0) + 1
-    };
-
-    if (!isCorrect) {
-      const wb = state.wrongBook[recKey];
-      state.wrongBook[recKey] = {
-        errorCount: (wb ? wb.errorCount || 0 : 0) + 1,
-        mastered: false,
-        lastError: Date.now()
-      };
-    } else {
-      if (state.wrongBook[recKey]) {
-        state.wrongBook[recKey].mastered = true;
-      }
-    }
+    recordAnswer(recKey, isCorrectAnswer(q, optIdx));
     saveState();
     renderQuestion();
     renderSidebar();
@@ -341,31 +404,13 @@ function submitAll() {
   for (let i = 0; i < list.length; i++) {
     const item = list[i];
     const sel = state.currentAnswers[i];
-    if (sel === undefined) continue;
+    if (sel === undefined || (Array.isArray(sel) && sel.length === 0)) continue;
     answeredCount++;
     const q = getQuestion(item.bankIdx, item.qIdx);
-    const isCorrect = sel === q.answer;
+    const isCorrect = isCorrectAnswer(q, sel);
     if (isCorrect) correctCount++;
     const recKey = getRecordKey(item.bankIdx, item.qIdx);
-
-    state.records[recKey] = {
-      answered: true,
-      correct: isCorrect,
-      count: (state.records[recKey] ? state.records[recKey].count || 0 : 0) + 1
-    };
-
-    if (!isCorrect) {
-      const wb = state.wrongBook[recKey];
-      state.wrongBook[recKey] = {
-        errorCount: (wb ? wb.errorCount || 0 : 0) + 1,
-        mastered: false,
-        lastError: Date.now()
-      };
-    } else {
-      if (state.wrongBook[recKey]) {
-        state.wrongBook[recKey].mastered = true;
-      }
-    }
+    recordAnswer(recKey, isCorrect);
   }
 
   state.currentBatchSubmitted = true;
