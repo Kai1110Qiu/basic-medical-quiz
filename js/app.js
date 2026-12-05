@@ -227,7 +227,7 @@ function renderAll() {
 }
 
 function renderModeBar() {
-  const bankSelect = document.getElementById("bankSelect");
+  const bankTabs = document.getElementById("bankTabs");
   const btnSubmitAll = document.getElementById("btnSubmitAll");
   const subjectFilter = document.getElementById("subjectFilter");
   // 学科筛选器仅在单一题库模式显示
@@ -236,22 +236,46 @@ function renderModeBar() {
   document.querySelectorAll(".subj-btn").forEach(function(btn) {
     btn.className = btn.className.replace(" active", "") + (btn.textContent === state.subject ? " active" : "");
   });
+  // 学科按钮滚动到当前项（移动端横向滑动）
+  const activeBtn = document.querySelector(".subj-btn.active");
+  if (activeBtn && subjectFilter.scrollWidth > subjectFilter.clientWidth) {
+    const left = activeBtn.offsetLeft - subjectFilter.clientWidth / 2 + activeBtn.offsetWidth / 2;
+    subjectFilter.scrollLeft = Math.max(0, left);
+  }
   if (state.mode === "single") {
-    bankSelect.style.display = "inline-block";
-    var subIdx = 0;
-    bankSelect.innerHTML = QUIZ_BANKS.map(function(b, i) {
+    bankTabs.style.display = "flex";
+    bankTabs.innerHTML = QUIZ_BANKS.map(function(b, i) {
       if (b.subject !== state.subject) return "";
-      subIdx++;
-      return '<option value="' + i + '" ' + (i === state.bankIndex ? "selected" : "") + '>' + subIdx + '. ' + escapeHtml(b.name) + '（' + b.questions.length + '题）</option>';
+      return '<button class="bank-tab' + (i === state.bankIndex ? " active" : "") + '" onclick="setBank(' + i + ')">' +
+        escapeHtml(b.name) + '<span class="bank-count">' + b.questions.length + '题</span></button>';
     }).filter(function(s){return s;}).join("");
+    const activeTab = bankTabs.querySelector(".bank-tab.active");
+    if (activeTab && bankTabs.scrollWidth > bankTabs.clientWidth) {
+      const left = activeTab.offsetLeft - bankTabs.clientWidth / 2 + activeTab.offsetWidth / 2;
+      bankTabs.scrollLeft = Math.max(0, left);
+    }
     btnSubmitAll.style.display = state.scoring === "batch" ? "inline-block" : "none";
   } else if (state.mode === "all") {
-    bankSelect.style.display = "none";
+    bankTabs.style.display = "none";
     btnSubmitAll.style.display = state.scoring === "batch" ? "inline-block" : "none";
   } else {
-    bankSelect.style.display = "none";
+    bankTabs.style.display = "none";
     btnSubmitAll.style.display = "none";
   }
+}
+
+// 直接点选题库标签
+function setBank(idx) {
+  if (idx === state.bankIndex) return;
+  state.bankIndex = idx;
+  state.currentBatchSubmitted = false;
+  state.currentAnswers = {};
+  state._batchResult = null;
+  buildQuestionList();
+  const pos = getCurrentPosition();
+  if (pos >= state.currentQuestionList.length) setCurrentPosition(0);
+  saveState();
+  renderAll();
 }
 
 function setSubject(subj) {
@@ -565,18 +589,6 @@ function switchMode(mode) {
   document.getElementById("navAll").className = mode === "all" ? "active" : "";
   document.getElementById("navWrong").className = mode === "wrong" ? "active" : "";
 
-  saveState();
-  renderAll();
-}
-
-function onBankChange() {
-  state.bankIndex = parseInt(document.getElementById("bankSelect").value);
-  state.currentBatchSubmitted = false;
-  state.currentAnswers = {};
-  state._batchResult = null;
-  buildQuestionList();
-  const pos = getCurrentPosition();
-  if (pos >= state.currentQuestionList.length) setCurrentPosition(0);
   saveState();
   renderAll();
 }

@@ -288,13 +288,16 @@ body {
 
 /* ── Subject filter ── */
 .subject-filter {
-  display:flex; flex-wrap:wrap; gap:2px; padding:6px; border-radius:var(--radius);
-  background:var(--bg); border:1px solid var(--border); margin-bottom:4px;
+  display:flex; flex-wrap:nowrap; gap:2px; padding:6px; border-radius:var(--radius);
+  background:var(--bg); border:1px solid var(--border); margin-bottom:8px;
+  overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;
+  scrollbar-width:none; -ms-overflow-style:none;
 }
+.subject-filter::-webkit-scrollbar { display:none; }
 .subject-filter .subj-btn {
-  flex:1 1 76px; min-width:76px; padding:9px 8px; border:none; border-radius:8px;
+  flex:0 0 auto; padding:9px 14px; border:none; border-radius:8px;
   background:transparent; color:var(--text-sub); cursor:pointer;
-  font-size:13.5px; font-family:var(--font-sans); transition:all .18s; white-space:nowrap;
+  font-size:14px; font-family:var(--font-sans); transition:all .18s; white-space:nowrap;
 }
 .subject-filter .subj-btn.active {
   background:var(--surface); color:var(--text); font-weight:500;
@@ -364,3 +367,26 @@ body {
   cursor:pointer; font-size:14px; font-family:var(--font-sans); font-weight:500; transition:all .18s;
 }
 .multi-submit button:hover { background:#2d2d2b; }
+
+/* ── 题库标签（横向滑动） ── */
+.bank-tabs {
+  display:flex; flex-wrap:nowrap; gap:8px; margin-bottom:10px; padding:0 2px;
+  overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch;
+  scrollbar-width:none; -ms-overflow-style:none;
+}
+.bank-tabs::-webkit-scrollbar { display:none; }
+.bank-tab {
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:6px;
+  padding:8px 14px; border-radius:999px; border:1px solid var(--border);
+  background:var(--surface); color:var(--text-sub); cursor:pointer;
+  font-size:13px; font-family:var(--font-sans); white-space:nowrap; transition:all .18s;
+}
+.bank-tab:hover { border-color:var(--text); color:var(--text); }
+.bank-tab.active { background:var(--text); border-color:var(--text); color:#fff; font-weight:500; }
+.bank-tab .bank-count { font-size:11px; opacity:.7; }
+.bank-tab.active .bank-count { opacity:.85; }
+
+/* 宽屏下题库标签换行显示，不用横向滑动 */
+@media (min-width:801px) {
+  .bank-tabs { flex-wrap:wrap; overflow:visible; }
+}
