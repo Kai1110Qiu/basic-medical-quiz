@@ -18,7 +18,7 @@ const BANKS_IMMUNOLOGY = [
           "免疫调节"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "免疫防御指机体抵御和清除病原微生物及其产物的功能；免疫监视针对肿瘤和病毒感染细胞，免疫自稳针对自身衰老损伤细胞。"
       },
       {
         "type": "single",
@@ -31,7 +31,7 @@ const BANKS_IMMUNOLOGY = [
           "生物学效应具有重叠性"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "细胞因子主要以内分泌、旁分泌和自分泌方式发挥作用，以旁分泌和自分泌为主，C 说「仅以内分泌方式」是错误的。"
       },
       {
         "type": "single",
@@ -44,7 +44,7 @@ const BANKS_IMMUNOLOGY = [
           "英国Jenner"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "英国医生 Jenner 于 1796 年用牛痘接种预防天花，是牛痘苗的发明者；Pasteur 研制的是减毒疫苗（如狂犬病疫苗）。"
       },
       {
         "type": "single",
@@ -57,7 +57,7 @@ const BANKS_IMMUNOLOGY = [
           "移植排斥反应"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "免疫监视功能低下时，机体不能及时清除突变细胞和病毒感染细胞，易发生肿瘤；免疫自稳失调与自身免疫病相关。"
       },
       {
         "type": "single",
@@ -70,7 +70,7 @@ const BANKS_IMMUNOLOGY = [
           "以上都不是"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "抗体与具有相同或相似抗原决定簇的不同抗原发生结合，称交叉反应，是血清学诊断出现假阳性的原因之一。"
       },
       {
         "type": "single",
@@ -83,7 +83,7 @@ const BANKS_IMMUNOLOGY = [
           "IgA"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "IgM 在种系发生和个体发育中都是最早出现的抗体，也是初次免疫应答中最早产生的抗体；IgG 出现较晚但含量最高。"
       },
       {
         "type": "single",
@@ -96,7 +96,7 @@ const BANKS_IMMUNOLOGY = [
           "VH与VL区"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "抗体与抗原结合的部位是可变区中的互补决定区，由 VH 和 VL 共同构成抗原结合部位；CH、CL 为恒定区，不结合抗原。"
       },
       {
         "type": "single",
@@ -109,7 +109,7 @@ const BANKS_IMMUNOLOGY = [
           "膜攻击复合物的形成及其溶细胞效应相同"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "三条补体激活途径的启动物、参与成分、C3 转化酶组成都不同，但最终都形成 C5b-9 膜攻击复合物，产生相同的溶细胞效应。"
       },
       {
         "type": "single",
@@ -122,7 +122,7 @@ const BANKS_IMMUNOLOGY = [
           "胸腺非依赖性抗原"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "半抗原只有免疫反应性（能与抗体结合）而无免疫原性（单独不能诱导抗体产生），需与载体蛋白结合后才具免疫原性。"
       },
       {
         "type": "single",
@@ -135,7 +135,7 @@ const BANKS_IMMUNOLOGY = [
           "EPO"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "促红细胞生成素（EPO）由肾产生，能刺激红系前体细胞增殖分化；IL-1、IL-2、IL-4、IFN 各有其他免疫调节作用。"
       },
       {
         "type": "single",
@@ -148,7 +148,7 @@ const BANKS_IMMUNOLOGY = [
           "干扰素"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "过敏毒素（C3a、C5a）是补体裂解片段，属补体系统产物，不是细胞因子；淋巴毒素（TNF-β）、白细胞介素、生长因子、干扰素都是细胞因子。"
       },
       {
         "type": "single",
@@ -161,7 +161,7 @@ const BANKS_IMMUNOLOGY = [
           "半抗原"
         ],
         "answer": 0,
-        "exp": ""
+        "exp": "胸腺依赖性抗原（TD-Ag）刺激 B 细胞产生抗体必须有 Th 细胞辅助；胸腺非依赖性抗原可直接刺激 B 细胞，无需 T 细胞。"
       },
       {
         "type": "single",
@@ -174,7 +174,7 @@ const BANKS_IMMUNOLOGY = [
           "IgE"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "IgM 为五聚体，理论上可结合多个抗原表位，激活补体经典途径的能力最强；IgG 次之，IgA、IgE、IgD 不能激活经典途径。"
       },
       {
         "type": "single",
@@ -187,7 +187,7 @@ const BANKS_IMMUNOLOGY = [
           "D因子"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "经典、旁路、凝集素三条途径都需 C3，且都形成 C3 转化酶和 C5 转化酶，最终形成膜攻击复合物；C1q、C4、C2 只参与经典途径。"
       },
       {
         "type": "single",
@@ -200,7 +200,7 @@ const BANKS_IMMUNOLOGY = [
           "免疫器官、免疫组织、免疫细胞、免疫分子"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "免疫系统由免疫器官（中枢和周围）、免疫组织、免疫细胞和免疫分子组成，缺一不可；单列某一类成分都不完整。"
       },
       {
         "type": "single",
@@ -213,7 +213,7 @@ const BANKS_IMMUNOLOGY = [
           "α3功能区"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "CD4 与 MHC-Ⅱ类分子的 β2 功能区结合，CD8 与 MHC-Ⅰ类分子的 α3 功能区结合，这是 T 细胞识别时的辅助受体作用。"
       },
       {
         "type": "single",
@@ -226,7 +226,7 @@ const BANKS_IMMUNOLOGY = [
           "CD40"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "CD8 与 MHC-Ⅰ类分子的 α3 功能区结合，增强细胞毒性 T 细胞与靶细胞的黏附，是 CTL 杀伤的重要辅助受体。"
       },
       {
         "type": "single",
@@ -239,7 +239,7 @@ const BANKS_IMMUNOLOGY = [
           "TCR"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "TCR 是所有 T 细胞的特征性标志，TCR 与 CD3 组成 TCR-CD3 复合物；CD4、CD8 只表达于 T 细胞亚群，BCR 是 B 细胞标志。"
       },
       {
         "type": "single",
@@ -252,7 +252,7 @@ const BANKS_IMMUNOLOGY = [
           "NK细胞"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "树突状细胞（DC）是功能最强的专职抗原提呈细胞，其表面高表达 MHC 分子和共刺激分子，能显著刺激初始型 T 细胞增殖。"
       },
       {
         "type": "single",
@@ -265,7 +265,7 @@ const BANKS_IMMUNOLOGY = [
           "TCRβ链基因重排"
         ],
         "answer": 0,
-        "exp": ""
+        "exp": "胸腺内的阳性选择使 T 细胞获得自身 MHC 限制性；阴性选择使 T 细胞获得自身耐受，清除自身反应性克隆。"
       },
       {
         "type": "single",
@@ -278,7 +278,7 @@ const BANKS_IMMUNOLOGY = [
           "CD40和CD40L"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "BCR 复合物由膜免疫球蛋白（mIg）和 CD79a/CD79b（Igα/Igβ）组成，后者负责信号转导；CD19、CD21 是 B 细胞共受体。"
       },
       {
         "type": "single",
@@ -291,7 +291,7 @@ const BANKS_IMMUNOLOGY = [
           "乳糜泻"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "HLA-B27 与强直性脊柱炎高度相关，患者阳性率可达 90% 以上；HLA-DR4 与类风湿关节炎相关，HLA-DR3 与 SLE 等相关。"
       },
       {
         "type": "single",
@@ -304,7 +304,7 @@ const BANKS_IMMUNOLOGY = [
           "A、B和C三项"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "DC 成熟后 MHC、共刺激分子和黏附分子表达显著升高，激发混合淋巴细胞反应（MLR）能力很强，但摄取和加工抗原的能力反而下降，故 C 不选。"
       },
       {
         "type": "single",
@@ -317,7 +317,7 @@ const BANKS_IMMUNOLOGY = [
           "上列A、B和C三项"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "HLA-Ⅰ类分子重链（α 链）胞外段由 α1、α2、α3 三个结构域组成，α1、α2 构成抗原肽结合槽，α3 与 CD8 结合；β2m 为轻链。"
       },
       {
         "type": "single",
@@ -330,7 +330,7 @@ const BANKS_IMMUNOLOGY = [
           "上列A、B和C三项"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "未成熟 DC 有很强的抗原摄取能力，可通过巨吞饮、受体介导的内吞和吞噬三条途径摄取抗原，故三项都对。"
       },
       {
         "type": "single",
@@ -343,7 +343,7 @@ const BANKS_IMMUNOLOGY = [
           "上列A、B和C三项"
         ],
         "answer": 0,
-        "exp": ""
+        "exp": "Th 细胞向 B 细胞提供第二活化信号（共刺激信号）主要靠 CD154（CD40L）与 B 细胞 CD40 结合；CD28-B7 是 Th 自身活化的第二信号。"
       },
       {
         "type": "single",
@@ -356,7 +356,7 @@ const BANKS_IMMUNOLOGY = [
           "与APC分离的T细胞不再进入淋巴细胞循环"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "T 细胞与 APC 的非特异结合是短暂可逆的，未识别到相应抗原肽的 T 细胞与 APC 分离后仍可继续进入淋巴细胞循环，E 的说法错误。"
       },
       {
         "type": "single",
@@ -369,7 +369,7 @@ const BANKS_IMMUNOLOGY = [
           "上列A、B和C三项"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "免疫突触可增强 TCR 与 MHC-抗原肽复合物的亲和力、促进信号转导分子相互作用、并参与 T 细胞激活与效应发挥，故三项均正确。"
       },
       {
         "type": "single",
@@ -382,7 +382,7 @@ const BANKS_IMMUNOLOGY = [
           "从脂筏转导BCR信号后，结合抗原的BCR被内化"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "B 细胞经 mIg 内化的抗原进入 MHC-Ⅱ类分子的加工提呈途径，提呈给 CD4⁺Th 细胞，而不是 MHC-Ⅰ类途径，故 C 错误。"
       },
       {
         "type": "single",
@@ -395,7 +395,7 @@ const BANKS_IMMUNOLOGY = [
           "上列A、B和C三项"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "T 细胞介导的免疫应答分三个阶段：特异性识别抗原、活化增殖分化、效应 T 细胞发挥效应，三项都包括。"
       },
       {
         "type": "single",
@@ -408,7 +408,7 @@ const BANKS_IMMUNOLOGY = [
           "上列A、B和C三项"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "CD28 与 B7 结合提供 T 细胞活化第二信号，促进 IL-2 基因转录并稳定 IL-2 mRNA；CD28 与 B7 的亲和力低于 CTLA-4 与 B7，三项都正确。"
       },
       {
         "type": "single",
@@ -421,7 +421,7 @@ const BANKS_IMMUNOLOGY = [
           "IgE"
         ],
         "answer": 0,
-        "exp": ""
+        "exp": "不成熟 B 细胞只表达 mIgM；成熟 B 细胞同时表达 mIgM 和 mIgD；活化后或浆细胞阶段才出现 IgG、IgA、IgE 类别转换。"
       },
       {
         "type": "single",
@@ -434,7 +434,7 @@ const BANKS_IMMUNOLOGY = [
           "上列A、B和C三项"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "免疫突触中心区（cSMAC）集中 TCR、抗原肽-MHC 复合物以及 CD4、CD28 等辅助分子及其配体，三项均位于中心区。"
       },
       {
         "type": "single",
@@ -447,7 +447,7 @@ const BANKS_IMMUNOLOGY = [
           "上列A、B和C三项"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "TCR 识别抗原的辅助受体是 CD4 和 CD8：CD4 结合 MHC-Ⅱ类，CD8 结合 MHC-Ⅰ类；CD3 是信号转导分子，不属于辅助受体。"
       },
       {
         "type": "single",
@@ -460,7 +460,7 @@ const BANKS_IMMUNOLOGY = [
           "在正常个体可诱导Ab产生和T细胞应答"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "胸腺非依赖性抗原（TI 抗原）能直接刺激 B 细胞产生抗体，但不能诱导 T 细胞应答，也不引起免疫记忆，故 E 错误。"
       },
       {
         "type": "single",
@@ -473,7 +473,7 @@ const BANKS_IMMUNOLOGY = [
           "以上都不是"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "AIDS 由 HIV 感染引起，属获得性（继发性）免疫缺陷病；原发性免疫缺陷病多为遗传性，如 DiGeorge 综合征、 Bruton 病。"
       },
       {
         "type": "single",
@@ -486,7 +486,7 @@ const BANKS_IMMUNOLOGY = [
           "肺出血肾炎综合征"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "链球菌感染后肾小球肾炎是典型的Ⅲ型（免疫复合物型）超敏反应；过敏性休克、特应性皮炎为Ⅰ型，新生儿溶血症和肺出血肾炎综合征为Ⅱ型。"
       },
       {
         "type": "single",
@@ -499,7 +499,7 @@ const BANKS_IMMUNOLOGY = [
           "Ⅰ、Ⅱ、Ⅳ型超敏反应"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "青霉素及其降解产物可作为半抗原，临床可引起Ⅰ型（过敏性休克）、Ⅱ型（溶血性贫血）、Ⅲ型（血清病样反应）和Ⅳ型（接触性皮炎）超敏反应。"
       },
       {
         "type": "single",
@@ -512,7 +512,7 @@ const BANKS_IMMUNOLOGY = [
           "机体经某种抗原诱导后形成的特异性免疫无应答状态"
         ],
         "answer": 0,
-        "exp": ""
+        "exp": "免疫缺陷病是免疫系统先天发育不全或后天受损，导致免疫功能降低或缺失的一组临床综合征；B 只是继发性免疫缺陷的一种原因。"
       },
       {
         "type": "single",
@@ -525,7 +525,7 @@ const BANKS_IMMUNOLOGY = [
           "IgA"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "Ⅰ型超敏反应由 IgE 介导：IgE 与肥大细胞、嗜碱性粒细胞表面 FcεRI 结合，变应原交联后脱颗粒释放组胺等介质。"
       },
       {
         "type": "single",
@@ -538,7 +538,7 @@ const BANKS_IMMUNOLOGY = [
           "Ⅱ、Ⅲ型超敏反应"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "抗体介导的超敏反应包括Ⅰ型（IgE）、Ⅱ型（IgG/IgM 与细胞表面抗原）和Ⅲ型（免疫复合物）；Ⅳ型由 T 细胞介导，无抗体参与。"
       },
       {
         "type": "single",
@@ -551,7 +551,7 @@ const BANKS_IMMUNOLOGY = [
           "细胞因子杀瘤作用"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "机体抗肿瘤以细胞免疫为主，CD8⁺CTL 是主要的效应细胞，Th1、NK、巨噬细胞也参与；体液免疫作用有限。"
       },
       {
         "type": "single",
@@ -564,7 +564,7 @@ const BANKS_IMMUNOLOGY = [
           "CSF"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "TNF 可直接杀伤肿瘤细胞，并诱导肿瘤细胞凋亡和血管损伤；干扰素（IFN）主要起免疫调节和抑制病毒复制作用，不直接杀瘤。"
       },
       {
         "type": "single",
@@ -577,7 +577,7 @@ const BANKS_IMMUNOLOGY = [
           "IgD"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "IgG 的 Fc 段可与 NK 细胞表面 FcγRⅢ（CD16）结合，介导 ADCC 杀伤肿瘤细胞和病毒感染细胞。"
       },
       {
         "type": "single",
@@ -590,7 +590,7 @@ const BANKS_IMMUNOLOGY = [
           "系统性红斑狼疮"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "结核菌素皮肤试验阳性属Ⅳ型（迟发型）超敏反应，由致敏 T 细胞介导；过敏性休克、血清病、类风湿关节炎、SLE 均非Ⅳ型。"
       },
       {
         "type": "single",
@@ -603,7 +603,7 @@ const BANKS_IMMUNOLOGY = [
           "HIV"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "高危型 HPV（16、18 型等）持续感染是宫颈癌的主要病因；EBV 与鼻咽癌、Burkitt 淋巴瘤相关，HTLV-1 与成人 T 细胞白血病相关。"
       },
       {
         "type": "single",
@@ -616,7 +616,7 @@ const BANKS_IMMUNOLOGY = [
           "中性粒细胞"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "Ⅰ型超敏反应的生物活性物质主要来自肥大细胞和嗜碱性粒细胞脱颗粒（组胺、白三烯等）；嗜酸性粒细胞和中性粒细胞起后续调节或损伤作用。"
       }
     ]
   }

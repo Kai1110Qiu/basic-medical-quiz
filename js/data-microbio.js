@@ -18,7 +18,7 @@ const BANKS_MICROBIO = [
           "鼻病毒"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "流感由流感病毒（正粘病毒科）引起。流感嗜血杆菌、肺炎链球菌等只是流感后常见的继发细菌感染病原，不是流感的病原体。"
       },
       {
         "type": "single",
@@ -31,7 +31,7 @@ const BANKS_MICROBIO = [
           "鼻病毒"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "普通感冒约半数由鼻病毒引起，其次为冠状病毒、副流感病毒、腺病毒等。流感病毒引起的是流感，全身症状重。"
       },
       {
         "type": "single",
@@ -44,7 +44,7 @@ const BANKS_MICROBIO = [
           "狂犬病毒引起的慢性感染"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "SSPE 是麻疹病毒在极少数患者体内形成的慢发感染，于麻疹痊愈数年后出现，表现为进行性痴呆、肌阵挛。它是麻疹病毒持续感染，不是急性感染或潜伏感染。"
       },
       {
         "type": "single",
@@ -57,7 +57,7 @@ const BANKS_MICROBIO = [
           "神经氨酸酶(NA)"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "流感病毒按核蛋白（NP）和基质蛋白（M）的抗原性分为甲、乙、丙、丁四型，这是型别划分依据；HA、NA 只用于甲型的分亚型。"
       },
       {
         "type": "single",
@@ -70,7 +70,7 @@ const BANKS_MICROBIO = [
           "RNA多聚酶"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "甲型流感按表面抗原血凝素（HA，H1～H18）和神经氨酸酶（NA，N1～N11）组合划分亚型，如 H1N1、H3N2；核蛋白决定的是型别。"
       },
       {
         "type": "single",
@@ -83,7 +83,7 @@ const BANKS_MICROBIO = [
           "甲型流感较乙型及丙型流感病情严重，且易酿成流行或大流行"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "流感病毒可在鸡胚和多种细胞（如 MDCK）中培养并引起细胞病变，C 的说法与事实相反。其余各项描述均正确。"
       },
       {
         "type": "single",
@@ -96,7 +96,7 @@ const BANKS_MICROBIO = [
           "麻疹自身感染后，患者可获得牢固免疫，持续终生"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "麻疹减毒活疫苗产生的免疫力虽持久，但并非终身不必加强，我国免疫程序在 18～24 月龄复种，学龄期必要时再补种，因此 D 错误。"
       },
       {
         "type": "single",
@@ -109,7 +109,7 @@ const BANKS_MICROBIO = [
           "严重者可并发脑膜炎和耳聋"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "腮腺炎病毒对人群普遍易感，成人同样可发病，且成人感染后症状往往更重、并发症更多，故 B 中「只发生于儿童、成人不会患病」错误。"
       },
       {
         "type": "single",
@@ -122,7 +122,7 @@ const BANKS_MICROBIO = [
           "妊娠期妇女和一岁以内的婴儿"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "风疹减毒活疫苗是活疫苗，妊娠期接种可能感染胎儿；1 岁以内婴儿有母体抗体干扰且免疫系统不成熟，均属禁忌。育龄妇女接种后 3 个月内应避孕。"
       },
       {
         "type": "single",
@@ -135,7 +135,7 @@ const BANKS_MICROBIO = [
           "具有血凝素刺突"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "流感病毒基因组为分节段单负链 RNA，极易发生抗原漂移和抗原转换，C 说「不易发生抗原性变异」正好说反了。"
       },
       {
         "type": "single",
@@ -148,7 +148,7 @@ const BANKS_MICROBIO = [
           "黄病毒科"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "HAV 为单股正链 RNA 病毒，现归肝病毒科嗜肝 RNA 病毒属；HBV 才是嗜肝 DNA 病毒。"
       },
       {
         "type": "single",
@@ -161,7 +161,7 @@ const BANKS_MICROBIO = [
           "HAV比肠道病毒更耐热，60℃1小时不被灭活"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "HAV 可在原代肝细胞及传代细胞中增殖，但增殖极慢且不引起明显的细胞病变效应，需靠免疫学方法检测抗原判断，故 C 不是其生物学性状。"
       },
       {
         "type": "single",
@@ -174,7 +174,7 @@ const BANKS_MICROBIO = [
           "单股DNA"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "HBV 基因组为不完全双股环状 DNA：一条长链（负链）完整，一条短链（正链）有缺口，这是嗜肝 DNA 病毒的标志性结构。"
       },
       {
         "type": "single",
@@ -187,7 +187,7 @@ const BANKS_MICROBIO = [
           "HEV、HAV和HBV"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "HBV、HCV、HDV 均可转为慢性并进展为肝硬化、肝癌；HAV 和 HEV 主要引起急性肝炎，一般不慢性化。"
       },
       {
         "type": "single",
@@ -200,7 +200,7 @@ const BANKS_MICROBIO = [
           "粪口途径"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "HBV 经血液、母婴和性接触传播，粪口途径是甲型和戊型肝炎的传播方式，不是乙肝的传播途径。"
       },
       {
         "type": "single",
@@ -213,7 +213,7 @@ const BANKS_MICROBIO = [
           "HEV"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "HCV 主要经血液传播，是输血后肝炎最常见的病原；我国自 1993 年起筛查献血员 HCV，现新发输血后肝炎已明显减少。"
       },
       {
         "type": "single",
@@ -226,7 +226,7 @@ const BANKS_MICROBIO = [
           "抗HBc IgG"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "抗 HBs 是针对表面抗原的中和抗体，IgG 型抗 HBs 能持久存在并提供保护，是疫苗保护力的指标；抗 HBc 无中和作用。"
       },
       {
         "type": "single",
@@ -239,7 +239,7 @@ const BANKS_MICROBIO = [
           "HEV"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "HDV 是缺陷病毒，基因组为单负链环状 RNA，必须借助 HBV 的 HBsAg 作为包膜才能装配和感染，故与 HBV 重叠或共感染。"
       },
       {
         "type": "single",
@@ -252,7 +252,7 @@ const BANKS_MICROBIO = [
           "pre-S2"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "HBcAg 存在于 Dane 颗粒核心和肝细胞核内，血中一般不以游离形式存在，需用去垢剂处理后才能检出，故常规血清学不易查到。"
       },
       {
         "type": "single",
@@ -265,7 +265,7 @@ const BANKS_MICROBIO = [
           "HEV"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "HEV 感染孕妇后病死率可达 15%～25%，尤以妊娠晚期为重，是戊型肝炎最突出的临床特点。"
       },
       {
         "type": "single",
@@ -278,7 +278,7 @@ const BANKS_MICROBIO = [
           "三叉神经节"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "HSV-1 原发感染后沿感觉神经轴突逆行潜伏于三叉神经节，机体抵抗力下降时沿神经分布引起口唇疱疹、角膜炎。"
       },
       {
         "type": "single",
@@ -291,7 +291,7 @@ const BANKS_MICROBIO = [
           "CMV"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "EB 病毒与鼻咽癌关系密切，属 DNA 肿瘤病毒；患者血清中常可查到 EBV 抗体和病毒 DNA，高发区筛查常用 VCA-IgA。"
       },
       {
         "type": "single",
@@ -304,7 +304,7 @@ const BANKS_MICROBIO = [
           "肾"
         ],
         "answer": 0,
-        "exp": ""
+        "exp": "HSV-2 主要经性接触传播，原发感染后潜伏于骶神经节，复发时引起生殖器疱疹，与宫颈癌发生有关。"
       },
       {
         "type": "single",
@@ -317,7 +317,7 @@ const BANKS_MICROBIO = [
           "HHV-6"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "水痘-带状疱疹病毒（VZV）原发感染表现为水痘，病毒潜伏于脊髓后根神经节，再激活后沿神经节段分布引起带状疱疹。"
       },
       {
         "type": "single",
@@ -330,7 +330,7 @@ const BANKS_MICROBIO = [
           "可发生整合感染"
         ],
         "answer": 2,
-        "exp": ""
+        "exp": "EB 病毒只感染 B 细胞和口咽上皮细胞，需用淋巴细胞培养，不能在常规二倍体成纤维细胞中复制，因此 C 中「均能」不成立。"
       },
       {
         "type": "single",
@@ -343,7 +343,7 @@ const BANKS_MICROBIO = [
           "妊娠可激活潜伏感染并危及胎儿"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "妊娠、免疫抑制、发热等可激活潜伏的 HSV，病毒可经胎盘或产道感染胎儿，导致流产、死胎或新生儿疱疹，E 正确。"
       },
       {
         "type": "single",
@@ -356,7 +356,7 @@ const BANKS_MICROBIO = [
           "巨细胞病毒，麻疹病毒"
         ],
         "answer": 0,
-        "exp": ""
+        "exp": "风疹病毒（尤其妊娠早期）和巨细胞病毒是确定的致畸病毒，可致白内障、耳聋、心脏畸形、小头畸形；流感、乙脑、腺病毒无此作用。"
       },
       {
         "type": "single",
@@ -369,7 +369,7 @@ const BANKS_MICROBIO = [
           "EBV"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "EB 病毒主要经唾液传播，引起传染性单核细胞增多症，一般不列为性传播疾病；HBV、CMV、HIV、HSV-2 均可经性接触传播。"
       },
       {
         "type": "single",
@@ -382,7 +382,7 @@ const BANKS_MICROBIO = [
           "EB病毒"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "CMV 感染细胞后体积显著增大，核内出现巨大的嗜酸性包涵体，呈「猫头鹰眼」样，这是巨细胞病毒命名的由来。"
       },
       {
         "type": "single",
@@ -395,7 +395,7 @@ const BANKS_MICROBIO = [
           "EBV"
         ],
         "answer": 0,
-        "exp": ""
+        "exp": "HSV-1 主要引起口唇疱疹、角结膜炎和疱疹性脑炎，潜伏于三叉神经节；HSV-2 才主要引起生殖器疱疹。"
       },
       {
         "type": "single",
@@ -408,7 +408,7 @@ const BANKS_MICROBIO = [
           "病毒核心部分含有其进行复制的蛋白酶，整合酶和逆转录酶"
         ],
         "answer": 0,
-        "exp": ""
+        "exp": "逆转录病毒为球形、有包膜，直径约 100 nm，核心呈二十面体或锥形；27 nm 左右、无包膜的二十面体是微小 RNA 病毒（如肠道病毒）的特征。"
       },
       {
         "type": "single",
@@ -421,7 +421,7 @@ const BANKS_MICROBIO = [
           "HIV实验室工作人员"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "传染源是体内带病毒并能排出病毒的人，即 AIDS 病人和 HIV 携带者；性乱人群、静脉吸毒者只是高危人群，不是传染源的定义。"
       },
       {
         "type": "single",
@@ -434,7 +434,7 @@ const BANKS_MICROBIO = [
           "加强性卫生知识教育与血源管理，取缔娼妓及杜绝吸毒等切断传播途径的综合措施"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "目前无有效疫苗，预防靠切断传播途径为主的综合措施：健康教育、血源管理、安全注射、禁毒和安全性行为。"
       },
       {
         "type": "single",
@@ -447,7 +447,7 @@ const BANKS_MICROBIO = [
           "EB病毒"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "AIDS 由人类免疫缺陷病毒（HIV）引起，属逆转录病毒科慢病毒属；HTLV-1/2 分别引起成人 T 细胞白血病和毛细胞白血病样疾病。"
       },
       {
         "type": "single",
@@ -460,7 +460,7 @@ const BANKS_MICROBIO = [
           "侵犯CD4⁺T细胞，造成严重的免疫缺陷"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "HIV 经 gp120 与 CD4 结合、经辅助受体进入 CD4⁺T 细胞并大量破坏，使 CD4⁺T 细胞进行性下降，是造成免疫缺陷、机会感染和肿瘤的根本原因。"
       },
       {
         "type": "single",
@@ -473,7 +473,7 @@ const BANKS_MICROBIO = [
           "日常生活的一般接触"
         ],
         "answer": 4,
-        "exp": ""
+        "exp": "HIV 经性接触、血液和母婴三条途径传播；日常接触如共餐、握手、拥抱、蚊虫叮咬不传播，故 E 不是传播途径。"
       },
       {
         "type": "single",
@@ -486,7 +486,7 @@ const BANKS_MICROBIO = [
           "HIV相关的CD4⁺T细胞"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "HIV 感染的常规确诊依据是血清中 HIV 抗体，先用 ELISA 筛查、阳性者用免疫印迹法确证；抗原和核酸检测用于窗口期和婴儿早期诊断。"
       },
       {
         "type": "single",
@@ -499,7 +499,7 @@ const BANKS_MICROBIO = [
           "汗液"
         ],
         "answer": 3,
-        "exp": ""
+        "exp": "HIV 在血液、精液、阴道分泌物、乳汁中含量高，血液传播效率最高；唾液、汗液、尿液、粪便中病毒量极低，不构成有效传播。"
       },
       {
         "type": "single",
@@ -512,7 +512,7 @@ const BANKS_MICROBIO = [
           "避免与患者共用餐具"
         ],
         "answer": 1,
-        "exp": ""
+        "exp": "HIV 阳性孕妇不必须终止妊娠，规范的母婴阻断（抗病毒治疗、择期剖宫产、人工喂养）可将传播率降到 2% 以下，B 的说法不正确。"
       },
       {
         "type": "single",
@@ -525,7 +525,7 @@ const BANKS_MICROBIO = [
           "gp24"
         ],
         "answer": 0,
-        "exp": ""
+        "exp": "单核-巨噬细胞表面 CD4 表达量低，HIV 主要依靠 CCR5 作为辅助受体进入；CXCR4 是 T 细胞嗜性毒株的辅助受体。"
       }
     ]
   }
