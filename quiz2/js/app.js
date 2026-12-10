@@ -64,6 +64,7 @@ let state = {
   records: {},
   wrongBook: {},
   currentAnswers: {},
+  currentSubmitted: {},
   currentBatchSubmitted: false,
   currentQuestionList: [],
   _batchResult: null
@@ -292,6 +293,7 @@ function setBank(idx) {
   state.bankIndex = idx;
   state.currentBatchSubmitted = false;
   state.currentAnswers = {};
+  state.currentSubmitted = {};
   state._batchResult = null;
   buildQuestionList();
   const pos = getCurrentPosition();
@@ -308,6 +310,7 @@ function setSubject(subj) {
   if (firstIdx >= 0) state.bankIndex = firstIdx;
   state.currentBatchSubmitted = false;
   state.currentAnswers = {};
+  state.currentSubmitted = {};
   state._batchResult = null;
   buildQuestionList();
   const pos = getCurrentPosition();
@@ -352,9 +355,10 @@ function renderQuestion() {
   const recKey = getRecordKey(item.bankIdx, item.qIdx);
   const rec = state.records[recKey];
   const selectedAnswer = state.currentAnswers[item.globalIdx];
-  // 错题练习：不沿用历史作答记录，必须重新做一遍才判分
+  // 错题练习：多选题要显式提交后才算作答（否则选第一个选项就立刻显示答案）
+  // 其余模式：沿用历史作答记录
   const isAnswered = (state.mode === "wrong")
-    ? (selectedAnswer !== undefined)
+    ? (isMulti ? (state.currentSubmitted[item.globalIdx] === true) : (selectedAnswer !== undefined))
     : (rec && rec.answered);
   const correctSet = isMulti ? (q.answer || []) : [q.answer];
   const selectedSet = isMulti
@@ -449,8 +453,12 @@ function submitOne(globalIdx) {
   }
   const recKey = getRecordKey(item.bankIdx, item.qIdx);
   const rec = state.records[recKey];
-  if (rec && rec.answered) return;
+  // 错题练习要允许重新作答并覆盖记录，其余模式一题只能作答一次
+  if (state.mode === "wrong") {
+    if (state.currentSubmitted[globalIdx]) return;
+  } else if (rec && rec.answered) return;
   recordAnswer(recKey, isCorrectAnswer(q, sel));
+  if (state.mode === "wrong") state.currentSubmitted[globalIdx] = true;
   saveState();
   renderQuestion();
   renderSidebar();
@@ -463,8 +471,13 @@ function selectOption(globalIdx, optIdx) {
 
   if (q0.type === "multi") {
     if (state.scoring === "instant") {
-      const rec0 = state.records[getRecordKey(item0.bankIdx, item0.qIdx)];
-      if (rec0 && rec0.answered) return;
+      if (state.mode === "wrong") {
+        // 错题练习：多选题允许反复勾选，提交后本次才算作答
+        if (state.currentSubmitted[globalIdx]) return;
+      } else {
+        const rec0 = state.records[getRecordKey(item0.bankIdx, item0.qIdx)];
+        if (rec0 && rec0.answered) return;
+      }
     } else if (state.currentBatchSubmitted) {
       return;
     }
@@ -593,6 +606,7 @@ function jumpToWrong(key) {
     setCurrentPosition(pos);
     state.currentBatchSubmitted = false;
     state.currentAnswers = {};
+  state.currentSubmitted = {};
     renderAll();
   }
 }
@@ -605,6 +619,7 @@ function switchMode(mode) {
   state.mode = mode;
   state.currentBatchSubmitted = false;
   state.currentAnswers = {};
+  state.currentSubmitted = {};
   state._batchResult = null;
   buildQuestionList();
   const pos = getCurrentPosition();
@@ -622,6 +637,7 @@ function setScoring(type) {
   state.scoring = type;
   state.currentBatchSubmitted = false;
   state.currentAnswers = {};
+  state.currentSubmitted = {};
   state._batchResult = null;
   saveState();
   renderAll();
@@ -632,6 +648,7 @@ function restartCurrent() {
   setCurrentPosition(0);
   state.currentBatchSubmitted = false;
   state.currentAnswers = {};
+  state.currentSubmitted = {};
   state._batchResult = null;
   buildQuestionList();
   saveState();
@@ -695,6 +712,7 @@ function doResetProgress() {
   state.allOrder = null;
   state.currentBatchSubmitted = false;
   state.currentAnswers = {};
+  state.currentSubmitted = {};
   state._batchResult = null;
   buildQuestionList();
   saveState();
@@ -707,6 +725,7 @@ function doResetWrongBook() {
   state.wrongBook = {};
   state.currentBatchSubmitted = false;
   state.currentAnswers = {};
+  state.currentSubmitted = {};
   state._batchResult = null;
   buildQuestionList();
   saveState();
