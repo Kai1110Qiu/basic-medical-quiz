@@ -390,3 +390,44 @@ body {
 @media (min-width:801px) {
   .bank-tabs { flex-wrap:wrap; overflow:visible; }
 }
+
+/* ═══════════════ 速背模式 ═══════════════ */
+.cram-bar {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.cram-list { display: flex; flex-direction: column; gap: 10px; }
+.cram-item {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-lt);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.cram-head { display: flex; gap: 8px; align-items: flex-start; }
+.cram-num {
+  flex: none;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: var(--accent-bg);
+  color: var(--accent-h);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.cram-stem { font-size: 15px; line-height: 1.65; color: var(--text); font-weight: 500; }
+.cram-answer { margin: 8px 0 0 30px; font-size: 14px; line-height: 1.6; color: var(--correct); font-weight: 600; }
+.cram-exp { margin: 4px 0 0 30px; font-size: 13px; line-height: 1.85; color: var(--text-sub); }
+@media (max-width: 640px) {
+  .cram-answer, .cram-exp { margin-left: 0; }
+}

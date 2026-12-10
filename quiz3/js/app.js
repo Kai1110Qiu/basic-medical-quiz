@@ -102,7 +102,7 @@ function loadState() {
       state.bankOrderVersion = BANK_ORDER_VERSION;
       // 校验枚举值,防止篡改导致异常
       state.view = "quiz";
-      state.mode = (["single","all","wrong"].indexOf(saved.mode) >= 0) ? saved.mode : "single";
+      state.mode = (["single","all","wrong","cram"].indexOf(saved.mode) >= 0) ? saved.mode : "single";
       state.subject = (SUBJECTS.indexOf(saved.subject) >= 0) ? saved.subject : SUBJECTS[0];
       state.scoring = (saved.scoring === "batch") ? "batch" : "instant";
       // 校验 bankIndex 范围
@@ -168,7 +168,7 @@ function shuffle(arr) {
 // ═══════════════════════════════════════════
 function buildQuestionList() {
   if (QUIZ_BANKS.length === 0) { state.currentQuestionList = []; return; }
-  if (state.mode === "single") {
+  if (state.mode === "single" || state.mode === "cram") {
     const bank = QUIZ_BANKS[state.bankIndex];
     state.currentQuestionList = bank.questions.map((q, i) => ({
       bankIdx: state.bankIndex, qIdx: i, globalIdx: i
@@ -253,8 +253,8 @@ function renderModeBar() {
   if (!bankTabs) return;   // 兼容浏览器缓存了旧版页面的情况，避免整页渲染中断
   const btnSubmitAll = document.getElementById("btnSubmitAll");
   const subjectFilter = document.getElementById("subjectFilter");
-  // 学科筛选器仅在单一题库模式显示
-  subjectFilter.style.display = state.mode === "single" ? "flex" : "none";
+  // 学科筛选器在单一题库和速背模式下显示
+  subjectFilter.style.display = (state.mode === "single" || state.mode === "cram") ? "flex" : "none";
   // 更新学科按钮高亮
   document.querySelectorAll(".subj-btn").forEach(function(btn) {
     btn.className = btn.className.replace(" active", "") + (btn.textContent === state.subject ? " active" : "");
@@ -265,7 +265,7 @@ function renderModeBar() {
     const left = activeBtn.offsetLeft - subjectFilter.clientWidth / 2 + activeBtn.offsetWidth / 2;
     subjectFilter.scrollLeft = Math.max(0, left);
   }
-  if (state.mode === "single") {
+  if (state.mode === "single" || state.mode === "cram") {
     bankTabs.style.display = "flex";
     bankTabs.innerHTML = QUIZ_BANKS.map(function(b, i) {
       if (b.subject !== state.subject) return "";
@@ -277,7 +277,7 @@ function renderModeBar() {
       const left = activeTab.offsetLeft - bankTabs.clientWidth / 2 + activeTab.offsetWidth / 2;
       bankTabs.scrollLeft = Math.max(0, left);
     }
-    btnSubmitAll.style.display = state.scoring === "batch" ? "inline-block" : "none";
+    btnSubmitAll.style.display = (state.mode === "single" && state.scoring === "batch") ? "inline-block" : "none";
   } else if (state.mode === "all") {
     bankTabs.style.display = "none";
     btnSubmitAll.style.display = state.scoring === "batch" ? "inline-block" : "none";
@@ -320,13 +320,48 @@ function setSubject(subj) {
 }
 
 function renderScoringToggle() {
+  const card = document.getElementById("scoringToggle");
+  if (card) card.style.display = state.mode === "cram" ? "none" : "flex";
   document.getElementById("scInstant").className = state.scoring === "instant" ? "active" : "";
   document.getElementById("scBatch").className = state.scoring === "batch" ? "active" : "";
+}
+
+// 速背：只显示题目 + 正确选项 + 解析，整章连续排下来
+function renderCramList() {
+  const area = document.getElementById("questionArea");
+  const bank = QUIZ_BANKS[state.bankIndex];
+  if (!bank || !bank.questions.length) {
+    area.innerHTML = '<div class="empty-state"><div class="empty-icon">📖</div><p>这个题库还没有题目</p></div>';
+    return;
+  }
+  const items = bank.questions.map(function (q, i) {
+    const isTF = q.type === "tf";
+    const ansIdx = Array.isArray(q.answer) ? q.answer : [q.answer];
+    const ansText = ansIdx.map(function (a) {
+      return getOptionLabel(a, isTF) + ". " + escapeHtml(q.options[a]);
+    }).join("　");
+    const expHtml = escapeHtml(q.exp || "（暂无解析）").replace(/\n/g, "<br>");
+    return '<div class="cram-item">' +
+      '<div class="cram-head"><span class="cram-num">' + (i + 1) + '</span>' +
+      '<span class="cram-stem">' + escapeHtml(q.stem) + '</span></div>' +
+      '<div class="cram-answer">✅ ' + ansText + '</div>' +
+      '<div class="cram-exp">' + expHtml + '</div>' +
+      '</div>';
+  }).join("");
+  area.innerHTML = '<div class="cram-bar">共 ' + bank.questions.length + ' 题 · ' +
+    escapeHtml(bank.subject) + ' · ' + escapeHtml(bank.name) + '（速背模式：只显示题目、正确选项和解析）</div>' +
+    '<div class="cram-list">' + items + '</div>';
 }
 
 function renderQuestion() {
   const area = document.getElementById("questionArea");
   const batchResult = document.getElementById("batchResult");
+
+  if (state.mode === "cram") {
+    renderCramList();
+    batchResult.classList.remove("show");
+    return;
+  }
 
   if (state.currentQuestionList.length === 0) {
     area.innerHTML = '<div class="empty-state"><div class="empty-icon">' +
@@ -628,6 +663,8 @@ function switchMode(mode) {
   document.getElementById("navSingle").className = mode === "single" ? "active" : "";
   document.getElementById("navAll").className = mode === "all" ? "active" : "";
   document.getElementById("navWrong").className = mode === "wrong" ? "active" : "";
+  const navCram = document.getElementById("navCram");
+  if (navCram) navCram.className = mode === "cram" ? "active" : "";
 
   saveState();
   renderAll();
@@ -775,6 +812,8 @@ document.addEventListener("keydown", function(e) {
 // 更新导航按钮
 // ═══════════════════════════════════════════
 function updateNavButtons() {
+  const nav = document.getElementById("navButtons");
+  if (nav) nav.style.display = state.mode === "cram" ? "none" : "flex";
   const pos = getCurrentPosition();
   const total = state.currentQuestionList.length;
   document.getElementById("navProgress").textContent = total > 0 ? (pos + 1) + " / " + total : "";
