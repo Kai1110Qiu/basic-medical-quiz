@@ -18,9 +18,24 @@ GitHub 仓库 Settings → Pages → Deploy from a branch → main → /(root) �
 
 ## 第二套题库页面
 
-`/quiz2/` 是一个与首页功能相同的独立刷题页，题库目前为空，等待导入。
+`/quiz2/` 是一个与首页功能相同的独立刷题页，收录两套考试题：考试一 50 题、考试二 40 题，均附解析。
 
 - 题目写在 `quiz2/js/data-quiz2.js` 的 `QUIZ_DATA.banks`，字段格式见该文件内的注释
 - 学科按钮、题库标签由数据自动生成，不需要改 HTML
-- 两套页面的答题记录分别存储（`anatomy_quiz_state_v2` / `quiz2_state_v1`），互不影响
+- 各页面答题记录分别存储（`anatomy_quiz_state_v2` / `quiz2_state_v1` / `quiz3_state_v1`），互不影响
 - 访问地址：https://kai1110qiu.github.io/basic-medical-quiz/quiz2/
+
+## 第三套题库页面
+
+`/quiz3/` 是「基础医学概论（二）」的刷题页，**808 题**按章节分成 15 个题库，再按 4 个学科分组：
+
+| 学科 | 章节（题数） |
+|---|---|
+| 微生物与免疫 | 病原微生物 98、机体免疫系统 40 |
+| 基础病理 | 组织的适应损伤与修复 36、局部血液循环障碍 50、炎症 50、肿瘤 49 |
+| 系统疾病与传染病 | 心血管 50、呼吸 52、消化 53、泌尿 46、生殖 36、内分泌 50、传染病 80 |
+| 病理生理 | 基本病理生理变化 63、器官功能不全 55 |
+
+- 数据在 `quiz3/js/data-quiz3.js`，每题含答案、解析和「💡 记忆提示」
+- 判断题统一渲染成「对 / 错」两个选项
+- 访问地址：https://kai1110qiu.github.io/basic-medical-quiz/quiz3/
